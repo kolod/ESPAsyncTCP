@@ -1,9 +1,13 @@
 name: ESP Async TCP CI
 
 on:
-  workflow_dispatch:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
 
@@ -13,17 +17,21 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macOS-latest]
+
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/cache@v3
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Cache PlatformIO
+      uses: actions/cache@v4
       with:
         path: |
           ~/.cache/pip
           ~/.platformio/.cache
         key: ${{ runner.os }}-pio
-    - uses: actions/setup-python@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.11'
+        python-version: '3.13'
     - name: Install PlatformIO Core
       run: pip install --upgrade platformio
     - name: Build Tests
